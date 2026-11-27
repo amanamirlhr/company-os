@@ -1,0 +1,9 @@
+data/
+workspace/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+dashboard.json
+*.log
+.env

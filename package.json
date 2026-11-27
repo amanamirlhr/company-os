@@ -1,0 +1,13 @@
+{
+  "name": "company-os",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Create and run an AI company from Claude Code",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node demo.js",
+    "test": "node --test"
+  }
+}

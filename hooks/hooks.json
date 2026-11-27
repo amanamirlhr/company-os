@@ -1,0 +1,13 @@
+{
+  "description": "CompanyOS: only the CEO can hire, decide approvals and change rules",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.js"], "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

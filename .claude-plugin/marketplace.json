@@ -1,0 +1,8 @@
+{
+  "name": "company-os",
+  "owner": { "name": "amanamirlhr" },
+  "description": "CompanyOS: run an AI company from Claude Code",
+  "plugins": [
+    { "name": "company-os", "source": "./", "description": "Create and run an AI company from chat" }
+  ]
+}
