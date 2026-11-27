@@ -3,8 +3,15 @@
 **Run an AI company from Claude Code. Describe your business in one sentence, in your own language.**
 
 CompanyOS is a Claude Code plugin. You are the CEO. It gives you a CTO, departments with named AI
-employees, managers who review their work, a QA step for code, approvals that only you decide, and a
-company memory you can read as plain files. A web dashboard is included and **optional**.
+employees, managers who review their work, a QA step for code, approvals that only you decide, working
+hours (up to 24 a day), a model and spending limit of your choice, and a company memory you can read as
+plain files.
+
+**Everything works from the chat. The web dashboard is optional**, for when you want to see it.
+
+![CEO dashboard with sample data](docs/screenshots/overview.png)
+
+[Screenshots](#screenshots) · [Testing report](TESTING.md)
 
 [Roman Urdu mein shuru karne ka tareeqa neeche hai](#roman-urdu).
 
@@ -35,6 +42,11 @@ Say what you want after `/company-os:ceo`, then keep talking in the same chat.
 |---|---|
 | "How is the company doing?" | Status from the company records |
 | "Hire two people in SEO" | New employees with reporting lines |
+| "Work 9 to 6, spend at most $3 a day" | Sets working hours and limits |
+| "Use haiku for social media, opus for developers" | Sets models |
+| "Every day, draft one post" | A repeating duty |
+| "Who is free right now?" | Busy and free agents, the queue, what waits for you |
+| "Ask SEO and Design to discuss the launch" | A two-round meeting chaired by the CTO |
 | "Audit our website's SEO" | CTO plans, an employee delivers a file, their manager reviews it |
 | "Fix the login bug" | CTO plans, lead delegates, developer commits, lead reviews, QA tests |
 | "Show me what needs approval" | Full detail, then your decision |
@@ -42,7 +54,30 @@ Say what you want after `/company-os:ceo`, then keep talking in the same chat.
 | "Remember that we launched a new plan" | Updates the knowledge base, keeping the old version |
 | "Open the dashboard" | Starts the optional web dashboard on your computer |
 
-Other commands: `/company-os:order`, `/company-os:standup`, `/company-os:status`, `/company-os:remember`.
+Other commands: `/company-os:order`, `/company-os:autopilot`, `/company-os:standup`, `/company-os:status`,
+`/company-os:remember`.
+
+## Let the company work by itself
+
+    /company-os:autopilot work 24 hours, spend at most 3 dollars a day
+
+A small background scheduler then picks up queued orders, open tasks, questions and routines, and gives
+each step to a free employee. Deciding what comes next uses no AI, so an idle company costs nothing.
+
+- **Hours:** 24/7, or days and times (overnight shifts work).
+- **Teamwork:** an employee can ask another department for work; the waiting task resumes when it arrives.
+  Questions go along the reporting line.
+- **Models:** for the company, a role, a department or one employee. The most specific choice wins.
+- **Limits:** money per day and per run, runs per day, and daily limits per department or employee. They
+  are based on the cost Claude Code reports (an estimate on a subscription). A run already started can
+  finish, so a day can end slightly over.
+- **Safety:** no popups appear, so each role gets a fixed list of tools and everything else is refused.
+  Agents act only as themselves and cannot use CEO commands. **Unattended coding is off** until you turn
+  it on: it lets agents change and run code in your project folder, so use only trusted code kept in git.
+- **Stuck work stops:** two attempts without progress, or three failed reviews, block the task for you.
+
+It works only while your computer is on and awake, and does not restart by itself after a reboot. It does
+not invent work: give it orders or routines.
 
 ## Departments
 
@@ -55,14 +90,14 @@ Each department has a playbook in [`departments/`](departments/).
 
 ## What it does not do
 
-- **It does not work by itself around the clock.** Agents run when you give an order.
+- **It needs your computer.** Nothing runs in a cloud: if the computer is off or asleep, the company stops.
 - **It does not post, send, publish, pay or deploy.** Outside Development you get files: drafts,
   designs (HTML or SVG), audits, plans, scripts. You do the outside action yourself.
 - **Video:** scripts, storyboards, captions and edit plans. Cutting video needs your own tools and footage.
 - **Accounts** creates draft invoices only. It is not accounting, tax or legal advice.
 - **AI makes mistakes**, including its reviewers. Check important work before using it.
 - **It uses your Claude usage.** One small coding task can run five agents and use hundreds of thousands
-  of tokens. Start small.
+  of tokens. 24-hour mode can use a lot. Set limits and start small.
 
 ## Where your company lives
 
@@ -90,10 +125,32 @@ from rewriting the knowledge base or opening the database file.
 things their instructions forbid. Keep Claude Code's permission prompts on, do not run this in bypass
 mode, do not choose "always allow" for `ceo-` commands, and keep your code in git.
 
+## Screenshots
+
+All screenshots below use the built-in **sample data** (`npm run demo`, `demo@example.com` / `demo1234`).
+
+| Sign in | Department: head, leads and teams |
+|---|---|
+| ![Sign in](docs/screenshots/login.png) | ![Development department](docs/screenshots/department.png) |
+
+| Task board | A task's history: developer, review, QA |
+|---|---|
+| ![Task board](docs/screenshots/task-board.png) | ![Task history](docs/screenshots/task-history.png) |
+
+**Automation:** hours, limits, models, who is busy or free, routines and every run.
+
+![Automation page](docs/screenshots/automation.png)
+
+| HR: everyone's work and time | Company profile and knowledge base |
+|---|---|
+| ![HR](docs/screenshots/hr.png) | ![Company](docs/screenshots/company.png) |
+
+![Dark theme](docs/screenshots/dark.png)
+
 ## Optional dashboard
 
 Ask for it in chat, or run `npm start` in this folder and open http://localhost:4400. It shows the
-organisation, departments, task board and history, HR, reports, meetings, approvals, sales, accounts and
+organisation, automation, departments, task board and history, HR, reports, meetings, approvals, sales, accounts and
 the knowledge base. It listens only on your computer. Do not expose it to a network: it has one CEO
 account, no HTTPS and no password reset.
 
@@ -114,8 +171,9 @@ restore any earlier version. These use the Claude Code login on your computer. S
 4. Aap se aik "haan" aur aik permission li jayegi. Company ban jayegi.
 5. Phir `/company-os:ceo` ke baad aam zaban mein kaam batayen. Dashboard sirf marzi par hai.
 
-Company khud 24 ghante nahi chalti. Woh aap ke hukam par kaam karti hai. Kuch bhi post, send, deploy ya
-payment nahi karti. Aap ka Claude usage kharch hota hai, is liye chhote kaam se shuru karein.
+Company khud bhi chal sakti hai: `/company-os:autopilot subah 9 se shaam 6 tak chalo, roz zyada se zyada
+3 dollar` (ya "24 ghante"). Aap model aur kharch ki hadd bhi chun sakte hain. Computer on hona zaroori hai.
+Kuch bhi post, send, deploy ya payment nahi karti. Claude usage kharch hota hai, is liye hadd lagayen.
 
 ## Develop
 

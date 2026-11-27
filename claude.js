@@ -24,11 +24,13 @@ function findClaude() {
 
 // `web: true` gives the model one tool, WebFetch. Otherwise it has no tools at all.
 // It never gets a shell, files, connectors or the user's plugins: web pages are untrusted text.
-function askClaude({ system, prompt, schema, web }) {
+function askClaude({ system, prompt, schema, web, model, budget, onMeta }) {
   const args = ['-p', '--restricted', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
     '--permission-prompts', 'none', '--output-format', 'json', '--json-schema', JSON.stringify(schema),
     '--system-prompt', system, '--tools', web ? 'WebFetch' : ''];
   if (web) args.push('--allowedTools', 'WebFetch');
+  if (model && model !== 'default') args.push('--model', model);
+  if (budget > 0) args.push('--max-budget-usd', String(budget));
   const env = { ...process.env };
   delete env.CLAUDECODE;
   delete env.CLAUDE_CODE_ENTRYPOINT;
@@ -51,6 +53,8 @@ function askClaude({ system, prompt, schema, web }) {
     child.on('close', (code, signal) => {
       let reply = null;
       try { reply = JSON.parse(out); } catch { /* handled below */ }
+      const usage = reply?.usage ?? {};
+      onMeta?.({ cost: reply?.total_cost_usd ?? 0, input: (usage.input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0), output: usage.output_tokens ?? 0 });
       if (reply && !reply.is_error && reply.structured_output) return finish(resolve, reply.structured_output);
       const why = signal ? 'it took too long and was stopped' : String(reply?.result || err || `exit code ${code}`).slice(0, 500);
       return finish(reject, new InputError(`Claude could not finish: ${why}`, 502));

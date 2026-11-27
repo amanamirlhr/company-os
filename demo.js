@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createApp } = require('./server');
+const { openDb } = require('./db');
 
 const dbFile = path.join(__dirname, 'data', 'demo.db');
 const port = Number(process.env.PORT) || 4401;
@@ -76,6 +77,46 @@ async function seed(base, password) {
   for (const [milestone, status, amount, due] of [['Milestone 1', 'paid', 2500, -20], ['Milestone 2', 'overdue', 2500, -2], ['Milestone 3', 'draft', 5000, 25]]) {
     await add('invoices', { client: 'Sample Client A', project_id: shop.id, milestone, status, amount, due: day(due) });
   }
+  return () => cookie;
+}
+
+// Automation, history and teamwork examples, so every page of the demo has something to show.
+async function seedAutomation(base, cookieOf) {
+  const call = async (url, body) => {
+    const res = await fetch(base + url, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookieOf() }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(`${url}: ${(await res.json()).error}`);
+    return res.json();
+  };
+  const db = openDb(dbFile);
+  const person = (department, level) => db.prepare('SELECT e.id FROM employees e JOIN departments d ON d.id = e.department_id WHERE d.name = ? AND e.level = ? ORDER BY e.id').get(department, level).id;
+  const social = person('SEO', 'mid');
+  await call('/api/automation', { kind: 'schedule', enabled: 'on', always: 'off', from: '09:00', to: '18:00', days: '1,2,3,4,5,6' });
+  await call('/api/automation', { kind: 'budget', daily: 5, run: 1, runs: 40 });
+  await call('/api/automation', { kind: 'model', scope: 'default', model: 'sonnet' });
+  await call('/api/automation', { kind: 'model', scope: 'role', target: 'developer', model: 'opus' });
+  await call('/api/automation', { kind: 'model', scope: 'department', target: 'SEO', model: 'haiku' });
+  await call('/api/records/routines', { title: 'Weekly SEO check (sample)', details: 'Sample routine', assignee_id: social, every: 'weekly' });
+  await call('/api/records/orders', { text: 'Plan the booking app (sample order)', status: 'queued' });
+  await call('/api/records/messages', { from_id: person('Development', 'hod'), to_id: person('Development', 'lead'), body: 'Is the cart screen still blocked? (sample)', answer: 'Yes, waiting for the design. (sample)' });
+
+  const done = db.prepare("SELECT id, assignee_id FROM tasks WHERE title = 'Product listing page'").get();
+  const lead = db.prepare('SELECT manager_id AS id FROM employees WHERE id = ?').get(done.assignee_id).id;
+  const tester = person('QA', 'mid');
+  for (const [stage, by, note] of [['submitted', done.assignee_id, 'Sample: built the product list and added tests.'],
+    ['code_review', lead, 'Sample: read the change and ran the tests.'], ['qa', tester, 'Sample: checked each acceptance criterion.']]) {
+    await call('/api/records/reviews', { task_id: done.id, by_id: by, stage, verdict: 'pass', note, commit_ref: 'sample0commit' });
+  }
+  // Spread sample history over the last days so the charts have a shape.
+  db.prepare("SELECT id FROM tasks WHERE status = 'done' ORDER BY id").all()
+    .forEach((t, i) => db.prepare('UPDATE tasks SET completed_at = ? WHERE id = ?').run(day(-[9, 6, 3, 1][i % 4]), t.id));
+  const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const addRun = db.prepare('INSERT INTO runs (started_at, finished_at, employee_id, task_id, step, model, status, cost_usd, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  addRun.run(ago(42), ago(39), done.assignee_id, done.id, 'work', 'opus', 'ok', 0.21, 'Sample run');
+  addRun.run(ago(38), ago(37), lead, done.id, 'review', 'sonnet', 'ok', 0.06, 'Sample run');
+  addRun.run(ago(36), ago(35), tester, done.id, 'test', 'sonnet', 'ok', 0.07, 'Sample run');
+  addRun.run(ago(12), ago(11), social, null, 'answer', 'haiku', 'ok', 0.004, 'Sample run');
+  addRun.run(ago(2), null, person('Design', 'senior'), null, 'work', 'sonnet', 'running', 0, 'Sample run');
+  db.close();
 }
 
 (async () => {
@@ -83,6 +124,7 @@ async function seed(base, password) {
   const password = 'demo1234'; // fixed on purpose: sample data, this computer only
   const server = createApp(dbFile);
   await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve));
-  await seed(`http://127.0.0.1:${port}`, password);
+  const session = await seed(`http://127.0.0.1:${port}`, password);
+  await seedAutomation(`http://127.0.0.1:${port}`, session);
   console.log(`DEMO (sample data) is running: http://localhost:${port}\n  Email:    demo@example.com\n  Password: ${password}`);
 })().catch((error) => { console.error(error.message); process.exit(1); });

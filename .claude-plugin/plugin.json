@@ -1,6 +1,6 @@
 {
   "name": "company-os",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create and run an AI company from chat: a CTO, departments with AI employees, reviews and approvals, with an optional CEO dashboard",
   "author": { "name": "amanamirlhr" },
   "license": "MIT",

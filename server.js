@@ -10,13 +10,17 @@ const { dbPath, workspaceDir } = require('./dbpath');
 const { askClaude } = require('./claude');
 const { createKnowledge, parseLinks } = require('./knowledge');
 const { exportMemory } = require('./memory');
+const { createAutomation } = require('./automation');
+const runner = require('./runner');
 
 const SESSION_DAYS = 7;
+const { version: VERSION } = require('./package.json');
 const PUBLIC = path.join(__dirname, 'public');
 const FILES = {
   '/': ['index.html', 'text/html'],
   '/app.js': ['app.js', 'text/javascript'],
   '/charts.js': ['charts.js', 'text/javascript'],
+  '/automation.js': ['automation.js', 'text/javascript'],
   '/styles.css': ['styles.css', 'text/css'],
 };
 const SECURITY_HEADERS = {
@@ -33,6 +37,10 @@ function createApp(dbFile, { ask = askClaude, memoryDir = null } = {}) {
   const db = openDb(dbFile);
   const store = createStore(db);
   const knowledge = createKnowledge(db, store, ask);
+  const automation = createAutomation(db, store);
+  // The scheduler works on the company file named by the environment. A dashboard showing any
+  // other file (the demo, a test) must not be able to start it.
+  const ownsScheduler = path.resolve(dbFile) === path.resolve(dbPath());
 
   // Claude work takes minutes, so it runs as a job the browser can check on. One at a time.
   const jobs = new Map();
@@ -113,7 +121,7 @@ function createApp(dbFile, { ask = askClaude, memoryDir = null } = {}) {
 
     if (route === 'GET /api/session') {
       const existing = isSetUp() ? null : db.prepare('SELECT name FROM company').get()?.name;
-      return send(res, 200, { app: 'company-os', setUp: isSetUp(), user: userOf(req), company: existing ?? null });
+      return send(res, 200, { app: 'company-os', version: VERSION, setUp: isSetUp(), user: userOf(req), company: existing ?? null });
     }
 
     if (route === 'POST /api/setup') {
@@ -194,7 +202,23 @@ function createApp(dbFile, { ask = askClaude, memoryDir = null } = {}) {
       db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(tokenOf(req)));
       return send(res, 200, { ok: true }, { 'Set-Cookie': `${cookieName(req)}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0` });
     }
-    if (route === 'GET /api/state') return send(res, 200, { schema: ENTITIES, ...store.snapshot() });
+    if (route === 'GET /api/state') {
+      const state = ownsScheduler ? await runner.control('status') : { running: false, status: 'not available here' };
+      return send(res, 200, { schema: ENTITIES, ...store.snapshot(), automation: { ...automation.view(), runner: state } });
+    }
+    if (route === 'POST /api/automation') {
+      const setters = { schedule: automation.setSchedule, budget: automation.setBudget, model: automation.setModel, options: automation.setOption };
+      if (!Object.hasOwn(setters, body.kind)) throw new InputError('Unknown setting');
+      setters[body.kind](body, user.name);
+      return send(res, 200, { ok: true });
+    }
+    if (route === 'POST /api/runner') {
+      if (!ownsScheduler) throw new InputError('The scheduler cannot be started from the demo or a test copy', 403);
+      if (!['start', 'once', 'stop'].includes(body.action)) throw new InputError('Unknown action');
+      const result = await runner.control(body.action);
+      store.log(user.name, `Scheduler: ${body.action}`);
+      return send(res, 200, result);
+    }
     if (route === 'PUT /api/company') {
       const name = str(body.name, 150);
       if (!name) throw new InputError('Company name is required');

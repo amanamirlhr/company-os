@@ -20,7 +20,7 @@ Company tool: `node "${CLAUDE_PLUGIN_ROOT}/cos.js"`.
 4. If a needed department has nobody, say so and offer hiring through `/company-os:ceo`. Never hire without the CEO asking.
 
 ## How to start an employee
-Use the Agent tool with `subagent_type` `company-os:<role>`. Give: the employee's id, name, level and department, the job, the task id, and for code the project folder and branch. Pass a lead's guidance to the developer unchanged. Run **one employee at a time** and wait for the result.
+Use the Agent tool with `subagent_type` `company-os:<role>`. First run `model --as <employee id> --role <role>`: if the answer is haiku, sonnet, opus or fable, pass it as the Agent tool's `model`; if it is `default`, pass none. (A full `claude-...` name works only for scheduled work: say so.) Give: the employee's id, name, level and department, the job, the task id, and for code the project folder and branch. Pass a lead's guidance to the developer unchanged. Run **one employee at a time** and wait for the result.
 
 | Role | Used for |
 |---|---|
@@ -30,6 +30,9 @@ Use the Agent tool with `subagent_type` `company-os:<role>`. Give: the employee'
 | qa-engineer | testing code |
 | specialist | any task outside Development |
 | reviewer | reviewing work outside Development |
+
+## Do it now, or queue it
+This skill does the work now, in this chat. If the CEO wants it done by the schedule instead, queue it with `ceo-order` and follow the `company-os:autopilot` steps.
 
 ## Steps
 1. **CTO** plans the order. Give the CEO's words unchanged. If the CTO has questions, ask the CEO and run the CTO again with the answers.

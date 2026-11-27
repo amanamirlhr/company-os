@@ -1,4 +1,5 @@
 import { h, fmt, bars, columns, meter, empty } from './charts.js';
+import { automationPage } from './automation.js';
 
 const root = document.getElementById('root');
 const modal = document.getElementById('modal');
@@ -560,8 +561,13 @@ function companyPage() {
 }
 
 /* ---------- shell ---------- */
+const automationView = () => automationPage({
+  data, card, tile, table, badge, header, button, addButton, editButton, personLink, nameOf, request, refresh, toast,
+  keepEditing: (value) => { unsaved = value; },
+});
+
 const PAGES = {
-  overview: ['Overview', overview], org: ['Organisation', orgChart], projects: ['Projects', projectsPage], tasks: ['Task board', tasksPage],
+  overview: ['Overview', overview], automation: ['Automation', automationView], org: ['Organisation', orgChart], projects: ['Projects', projectsPage], tasks: ['Task board', tasksPage],
   hr: ['HR and employees', hrPage], reports: ['Reports', reportsPage], meetings: ['Meetings', meetingsPage], approvals: ['Approvals', approvalsPage],
   sales: ['Sales', salesPage], accounts: ['Accounts', accountsPage], activity: ['Activity', activityPage], company: ['Company', companyPage],
 };

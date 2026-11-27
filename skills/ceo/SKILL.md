@@ -25,6 +25,8 @@ Start with `overview` (all departments, people, projects, tasks, approvals, repo
 | To see the dashboard, or close it | `dashboard`, or `dashboard --action stop`. It is optional: never open it unasked |
 | To read the company as files | `memory`, then give them the folder |
 | To "run the day" | Standup steps first, then list the next most useful tasks and start them only after a yes |
+| The company to work by itself, working hours, 24 hours, stop it, models, spending limits, repeating work, who is free | Follow `${CLAUDE_PLUGIN_ROOT}/skills/autopilot/SKILL.md` |
+| A meeting or discussion between employees | `overview` for ids, then `ceo-meeting --topic "..." --with 2,5` (1 to 5 employees; the CTO chairs). It takes a few minutes: use a 10 minute timeout. Show decisions, disagreements and questions. It creates no tasks by itself |
 | A standup or reports from the teams | Follow `${CLAUDE_PLUGIN_ROOT}/skills/standup/SKILL.md` |
 
 ## Confirm before CEO actions

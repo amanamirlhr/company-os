@@ -36,6 +36,8 @@ function openDb(file) {
     CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS company (id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL, about TEXT, links TEXT, knowledge TEXT);
     CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, text TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT NOT NULL, finished_at TEXT, employee_id INTEGER, task_id INTEGER, step TEXT NOT NULL, model TEXT, status TEXT NOT NULL, cost_usd REAL, input_tokens INTEGER, output_tokens INTEGER, summary TEXT);
     CREATE TABLE IF NOT EXISTS kb_versions (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, source TEXT NOT NULL, summary TEXT, suggestions TEXT, about TEXT, knowledge TEXT);
   `);
   const companyColumns = new Set(db.prepare('PRAGMA table_info(company)').all().map((c) => c.name));

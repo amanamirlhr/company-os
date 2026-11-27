@@ -57,4 +57,6 @@ Show the team with who reports to whom. Run `memory` and tell the user the folde
 
 Then ask: "Do you want to open the dashboard? It is optional; everything works from this chat." Only if yes, run `dashboard` and give the address; the first visit creates their dashboard login.
 
+Tell them in one or two sentences that the company can also work by itself in hours they choose (up to 24 hours a day, while this computer is on), with a spending limit. Do not turn it on unless they ask.
+
 Finish with three example things they can now say with `/company-os:ceo`, suited to their business.
