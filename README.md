@@ -15,6 +15,24 @@ plain files.
 
 [Roman Urdu mein shuru karne ka tareeqa neeche hai](#roman-urdu).
 
+## Which edition should I install?
+
+This repository has two plugins. **Install only one of them.** Both have skills such as `start` and
+`ceo`, so with both installed, a plain-language request could pick the wrong one.
+
+| | **CompanyOS** (this page) | **[SoloCEO](solo-ceo/)** |
+|---|---|---|
+| Choose it if you want | Scheduled work, spending limits and rules enforced by code | A lighter setup made only of skills and agents |
+| Needs Node.js 24 or newer | Yes | No |
+| Company is saved in | A local database, plus readable files | Markdown files |
+| Dashboard (optional) | Web app on your computer | Claude artifact |
+| Works on a schedule, up to 24 hours a day | Yes | No |
+| Spending limits | Yes | No |
+| Approval and workflow rules | Checked by code | Written instructions |
+| Install | `company-os@company-os` | `solo-ceo@company-os` |
+
+The rest of this page is about CompanyOS. For SoloCEO, see [its own page](solo-ceo/).
+
 ## Install
 
 You need [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org) 24 or newer (the
@@ -163,6 +181,9 @@ restore any earlier version. These use the Claude Code login on your computer. S
 
 ## Roman Urdu
 
+Is repo mein do plugin hain: **CompanyOS** aur **SoloCEO**. Dono mein se **sirf aik** install karein
+([farq yahan dekhen](#which-edition-should-i-install)). Neeche CompanyOS ka tareeqa hai.
+
 1. Claude Code, Node.js 24 ya us se naya (nodejs.org ka "LTS"), aur software banwana ho to git install karein.
 2. Claude Code mein likhen:
    `/plugin marketplace add amanamirlhr/company-os` phir `/plugin install company-os@company-os`
@@ -179,8 +200,11 @@ Kuch bhi post, send, deploy ya payment nahi karti. Claude usage kharch hota hai,
 
 [`solo-ceo/`](solo-ceo/) is a lighter edition made only of skills and agents. The company is saved as
 Markdown files and the optional dashboard is a Claude artifact. It has no scheduler or spending limits,
-and its rules are instructions, not code. Install:
-`/plugin install solo-ceo --marketplace amanamirlhr/company-os`
+and its rules are instructions, not code. Install it **instead of** CompanyOS
+([compare the two](#which-edition-should-i-install)):
+
+    /plugin marketplace add amanamirlhr/company-os
+    /plugin install solo-ceo@company-os
 
 ## Develop
 
