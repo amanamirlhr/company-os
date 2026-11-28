@@ -49,10 +49,13 @@ Then talk to your company:
 
 ## Privacy
 
-The plugin contains only instructions. It runs no code of its own and collects nothing. Your company files
-stay in your folder. If you create a dashboard, a copy of the company records is stored in that private
-artifact. What Claude reads while working is handled like any Claude conversation. Do not put passwords or
-private customer data in the company files.
+[Privacy policy](https://github.com/amanamirlhr/company-os/blob/main/solo-ceo/PRIVACY.md)
+
+The plugin contains only instructions. It runs no code of its own and its author collects nothing. Your
+company files stay in your folder. If you create a dashboard, a copy of the company records is stored in
+that private artifact. When needed, agents use Claude's web tools to search and read web pages, such as
+your website; search terms may include details about your business. What Claude reads while working is
+handled like any Claude conversation. Do not put passwords or private customer data in the company files.
 
 ## License
 

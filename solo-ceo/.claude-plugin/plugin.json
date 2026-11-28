@@ -7,5 +7,6 @@
   "homepage": "https://github.com/amanamirlhr/company-os/tree/main/solo-ceo",
   "repository": "https://github.com/amanamirlhr/company-os",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/amanamirlhr/company-os/blob/main/solo-ceo/PRIVACY.md",
   "keywords": ["agents", "company", "founder", "solo", "dashboard"]
 }
