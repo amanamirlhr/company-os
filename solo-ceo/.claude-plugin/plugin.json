@@ -1,0 +1,11 @@
+{
+  "name": "solo-ceo",
+  "displayName": "SoloCEO",
+  "version": "1.0.0",
+  "description": "Run a company by yourself from chat: AI departments, manager reviews, a plain-file company memory and an optional live dashboard",
+  "author": { "name": "amanamirlhr" },
+  "homepage": "https://github.com/amanamirlhr/company-os/tree/main/solo-ceo",
+  "repository": "https://github.com/amanamirlhr/company-os",
+  "license": "MIT",
+  "keywords": ["agents", "company", "founder", "solo", "dashboard"]
+}

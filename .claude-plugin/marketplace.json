@@ -1,8 +1,19 @@
 {
   "name": "company-os",
-  "owner": { "name": "amanamirlhr" },
+  "owner": {
+    "name": "amanamirlhr"
+  },
   "description": "CompanyOS: run an AI company from Claude Code",
   "plugins": [
-    { "name": "company-os", "source": "./", "description": "Create and run an AI company from chat" }
+    {
+      "name": "company-os",
+      "source": "./",
+      "description": "Create and run an AI company from chat"
+    },
+    {
+      "name": "solo-ceo",
+      "source": "./solo-ceo",
+      "description": "Run a company by yourself from chat, with plain-file memory and an optional live dashboard"
+    }
   ]
 }

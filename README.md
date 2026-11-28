@@ -175,6 +175,13 @@ Company khud bhi chal sakti hai: `/company-os:autopilot subah 9 se shaam 6 tak c
 3 dollar` (ya "24 ghante"). Aap model aur kharch ki hadd bhi chun sakte hain. Computer on hona zaroori hai.
 Kuch bhi post, send, deploy ya payment nahi karti. Claude usage kharch hota hai, is liye hadd lagayen.
 
+## SoloCEO: the instructions-only edition
+
+[`solo-ceo/`](solo-ceo/) is a lighter edition made only of skills and agents. The company is saved as
+Markdown files and the optional dashboard is a Claude artifact. It has no scheduler or spending limits,
+and its rules are instructions, not code. Install:
+`/plugin install solo-ceo --marketplace amanamirlhr/company-os`
+
 ## Develop
 
     npm test
