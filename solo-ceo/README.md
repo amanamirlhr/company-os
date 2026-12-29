@@ -3,13 +3,10 @@
 **Run a company by yourself, from chat.** Describe your business in your own language. You are the CEO;
 you get a CTO and departments of AI employees whose work is reviewed by their managers.
 
-## Install
+## Get started
 
-In Claude Code:
-
-    /plugin install solo-ceo --marketplace amanamirlhr/company-os
-
-Then open a new chat.
+The setup steps are on the [project page](https://github.com/amanamirlhr/company-os#soloceo-the-instructions-only-edition).
+After setup, open a new chat.
 
 ## Use it
 
@@ -49,7 +46,9 @@ Then talk to your company:
 
 ## Privacy
 
-[Privacy policy](https://github.com/amanamirlhr/company-os/blob/main/solo-ceo/PRIVACY.md)
+[Privacy policy](https://github.com/amanamirlhr/company-os/blob/main/solo-ceo/PRIVACY.md) ·
+[Anthropic's privacy policy](https://www.anthropic.com/legal/privacy) ·
+[Questions and issues](https://github.com/amanamirlhr/company-os/issues)
 
 The plugin contains only instructions. It runs no code of its own and its author collects nothing. Your
 company files stay in your folder. If you create a dashboard, a copy of the company records is stored in

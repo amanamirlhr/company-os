@@ -7,12 +7,12 @@ disable-model-invocation: true
 
 # Do the work
 
-The CEO's order: $ARGUMENTS
+The CEO's order comes with this skill. If there is none, ask what they want done.
 
-You coordinate. You do not plan, do, review or test the work yourself. Read `${CLAUDE_PLUGIN_ROOT}/skills/start/memory.md` and the `SoloCEO/` files. If the order is unclear, ask.
+You coordinate. You do not plan, do, review or test the work yourself. Read `memory.md` in the plugin's `start` skill folder (next to this skill's own folder) and the `SoloCEO/` files. If the order is unclear, ask.
 
 ## Employees
-Use the Agent tool with `subagent_type` `solo-ceo:<role>`: `cto`, `department-head`, `team-lead`, `developer`, `qa-engineer`, `specialist`, `reviewer`. Give each: its employee ID, name, level and department, the job, the task ID, the full path of the `SoloCEO/` folder, the full path of `${CLAUDE_PLUGIN_ROOT}/skills/start/memory.md` and, for specialists and reviewers, of `${CLAUDE_PLUGIN_ROOT}/skills/work/departments.md`. Also give today's date. If the reviewer is the CTO, run `solo-ceo:reviewer` with the CTO's identity. Run one at a time. If an agent cannot be started, say so and stop; do not do its job.
+Use the Agent tool with `subagent_type` `solo-ceo:<role>`: `cto`, `department-head`, `team-lead`, `developer`, `qa-engineer`, `specialist`, `reviewer`. Give each: its employee ID, name, level and department, the job, the task ID, the full path of the `SoloCEO/` folder, the full path of that `memory.md` and, for specialists and reviewers, of `departments.md` in this skill's own folder. Also give today's date. If the reviewer is the CTO, run `solo-ceo:reviewer` with the CTO's identity. Run one at a time. If an agent cannot be started, say so and stop; do not do its job.
 
 ## Before software work
 Development needs an employee and QA a tester. The code folder must be a git repository with a commit and no uncommitted changes. If not, tell the CEO and ask.

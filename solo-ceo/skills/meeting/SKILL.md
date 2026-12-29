@@ -7,9 +7,9 @@ disable-model-invocation: true
 
 # Meeting
 
-Topic and attendees: $ARGUMENTS
+The topic, and any attendees the user named, come with this skill. If there is no topic, ask.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/start/memory.md` and the `SoloCEO/` files. Choose the CTO as chair and one to five relevant employees. Say who will attend.
+Read `memory.md` in the plugin's `start` skill folder (next to this skill's own folder) and the `SoloCEO/` files. Choose the CTO as chair and one to five relevant employees. Say who will attend.
 
 1. **Opening views:** run each attendee's agent (`solo-ceo:department-head` for heads and leads, otherwise `solo-ceo:specialist`) with their identity, the topic and the paths of the relevant task files. Ask for at most 150 words, facts only from records, and what they need from others. Tell them this is a meeting: they change no files.
 2. **Replies:** with two or more attendees, run each again with everyone's opening views. They agree, disagree or offer something concrete.

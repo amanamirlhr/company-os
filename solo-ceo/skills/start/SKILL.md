@@ -6,9 +6,9 @@ argument-hint: describe your business and add your website, in any language
 
 # Start your company
 
-The user will be the CEO. They said: $ARGUMENTS
+The user will be the CEO. What they said comes with this skill.
 
-Speak their language in simple words. Ask as little as possible. Read `${CLAUDE_PLUGIN_ROOT}/skills/start/memory.md` first: it defines where and how the company is saved.
+Speak their language in simple words. Ask as little as possible. Read `memory.md` in this skill's own folder first: it defines where and how the company is saved.
 
 ## 1. Look for an existing company
 If `SoloCEO/company.md` exists in the working folder, say so, give a short status and suggest `/solo-ceo:ceo`. Do not overwrite it.
@@ -31,6 +31,6 @@ Ask "Shall I create it?" and say where the files will be saved.
 After a clear yes, write the files exactly as `memory.md` describes. Then read back `team.md` and show who reports to whom.
 
 ## 5. Dashboard and next steps
-Ask: "Do you want a dashboard? It is optional." Only if yes, follow `${CLAUDE_PLUGIN_ROOT}/skills/dashboard/SKILL.md`.
+Ask: "Do you want a dashboard? It is optional." Only if yes, follow `SKILL.md` in the plugin's `dashboard` skill folder, next to this skill's own folder.
 
 End with three things they can now say with `/solo-ceo:ceo`, suited to their business.

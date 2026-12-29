@@ -6,15 +6,15 @@ argument-hint: create, refresh, or what to improve
 
 # CEO dashboard
 
-The user said: $ARGUMENTS
+What the user asked for comes with this skill.
 
-The dashboard is an optional artifact: a private web page with its own database. The `SoloCEO/` files stay the source of truth. Read `${CLAUDE_PLUGIN_ROOT}/skills/start/memory.md`.
+The dashboard is an optional artifact: a private web page with its own database. The `SoloCEO/` files stay the source of truth. Read `memory.md` in the plugin's `start` skill folder, next to this skill's own folder.
 
 ## Check it is possible
 You need a tool that publishes artifacts with a database capability, and a tool that reads and writes that database. If you do not have them, say the live dashboard is not available here, and offer a Markdown status summary instead. Never claim a dashboard exists when it was not published. Before writing the page, load any artifact design and artifact capability guidance your tools offer, and follow it.
 
 ## Create (once)
-1. Build one self-contained page from `${CLAUDE_PLUGIN_ROOT}/skills/dashboard/app.md`. Save it as `SoloCEO/dashboard.html`.
+1. Build one self-contained page from `app.md` in this skill's own folder. Save it as `SoloCEO/dashboard.html`.
 2. Publish it with the database capability, readable and writable by the owner only. It stays private; the user decides about sharing.
 3. Fill the database from the files, using the data model in `app.md`.
 4. Read the data back to confirm it arrived. Save the link in `SoloCEO/dashboard.md` and give it to the user.

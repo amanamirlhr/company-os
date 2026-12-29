@@ -1,6 +1,6 @@
 # SoloCEO privacy policy
 
-Last updated: 28 November 2026
+Last updated: 29 December 2026
 
 SoloCEO is a plugin made only of instruction files, a manifest, an icon, a license and documentation. It
 has no scripts, hooks, MCP servers or other program code of its own.
@@ -37,7 +37,7 @@ permission settings. The instructions tell agents not to post, send, publish, pa
 ## Services you already use
 
 What Claude reads and writes, including artifacts and their databases, is handled by Anthropic under the
-terms and privacy policy that apply to your Claude account. See https://www.anthropic.com/legal/privacy.
+terms and privacy policy that apply to your Claude account. The README links to that policy.
 Other tools you connect to Claude have their own policies.
 
 ## How long data is kept and how to delete it
@@ -53,5 +53,5 @@ SoloCEO is a business tool and is not intended for people under 18.
 ## Changes and questions
 
 Changes to this policy are published in this file, and its history is visible on GitHub. For questions,
-open an issue at https://github.com/amanamirlhr/company-os/issues. Do not include private data in an
+open an issue on the project's GitHub page, linked in the README. Do not include private data in an
 issue, because issues are public.

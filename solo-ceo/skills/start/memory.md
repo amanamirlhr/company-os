@@ -1,7 +1,8 @@
 # Company memory
 
 Everything lives in a `SoloCEO/` folder inside the folder the user is working in. These files are the
-only source of truth. The dashboard is a copy.
+only source of truth. The dashboard is a copy. Use only the `SoloCEO/` folder directly inside the working folder.
+Another one found elsewhere belongs to a different company: never read or change it.
 
 | File | Content |
 |---|---|
